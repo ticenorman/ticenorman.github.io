@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Formula Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="theme.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="index.html">Formula Studio<span>WEB</span></a><div class="header-actions"><nav aria-label="Main"><a aria-current="page" href="index.html">Home</a><a href="editor.html">Editor</a></nav><button id="theme-toggle" class="theme-switch" type="button">Dark mode</button></div></header>
+  <main class="landing">
+    <p class="eyebrow">A little space to think in formulas</p>
+    <h1>Your formula.<br>A clearer view.</h1>
+    <p class="intro">Paste an Excel formula, give it room, and take it back when you’re ready.</p>
+    <a class="primary link-button" href="editor.html">Open the editor <span aria-hidden="true">↗</span></a>
+    <section class="sample" aria-label="Formula illustration"><div class="sample-label">TEXT IN. TEXT OUT.</div><pre><span class="punctuation">=</span><span class="function">LET</span>(<span class="name">quantity</span>,<span class="number">3</span>,<span class="name">price</span>,<span class="number">40</span>,<span class="name">quantity</span>*<span class="name">price</span>)</pre></section>
+    <div class="principles"><section><h2>Keep the source</h2><p>Edit and copy your formula text, including unfinished ideas.</p></section><section><h2>Keep it local</h2><p>Formula text stays in this tab’s memory. No accounts, uploads or autosave.</p></section><section><h2>Keep it focused</h2><p>A text editor for formulas. No workbook connection or calculation engine.</p></section></div>
+  </main>
+  <footer>Formula Studio · Local by default</footer>
+</body>
+</html>
