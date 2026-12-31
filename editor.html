@@ -1,63 +1,151 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Editor · Formula Studio</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="editor.mjs"></script>
   <script type="module" src="theme.mjs"></script>
 </head>
+
 <body>
-  <header><a class="brand" href="index.html">Formula Studio<span>WEB</span></a><div class="header-actions"><nav aria-label="Main"><a href="index.html">Home</a><a aria-current="page" href="editor.html">Editor</a></nav><button id="theme-toggle" class="theme-switch" type="button">Dark mode</button></div></header>
+  <header><a class="brand" href="index.html">Formula Studio<span>WEB</span></a>
+    <div class="header-actions">
+      <nav aria-label="Main"><a href="index.html">Home</a><a aria-current="page" href="editor.html">FormulaStudio
+          Editor</a></nav><button id="theme-toggle" class="theme-switch" type="button">Dark mode</button>
+    </div>
+  </header>
   <main class="workspace">
-    <div class="heading"><div><p class="eyebrow">Local workspace</p><h1>Formula editor</h1></div><span class="badge">In this tab only</span></div>
-    <p class="description">Paste, edit and copy formula text. Colors are reading aids, not validation or calculation.</p>
-    <div class="toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="functions" title="Function suggestions (Ctrl+Space)">Functions</button><button id="names-toggle" aria-controls="name-manager" aria-expanded="false">Name Manager</button><span class="spacer"></span><button id="copy">Copy source</button><button id="single" class="primary">Copy single line</button></div>
+    <div class="heading">
+      <div>
+        <p class="eyebrow">Local workspace</p>
+        <h1>Formula editor</h1>
+      </div><span class="badge">In this tab only</span>
+    </div>
+    <p class="description">Paste, edit and copy formula text. Colors are reading aids, not validation or calculation.
+    </p>
+    <div class="toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button
+        id="functions" title="Function suggestions (Ctrl+Space)">Functions</button><button id="names-toggle"
+        aria-controls="name-manager" aria-expanded="false">Name Manager</button><span class="spacer"></span><button
+        id="copy">Copy source</button><button id="single" class="primary">Copy single line</button></div>
     <section class="editor-panel" aria-label="Formula source">
       <div class="panel-heading"><label for="source">SOURCE</label><span id="metrics">0 UTF-16 units</span></div>
-      <div class="editor-stack"><pre id="colors" aria-hidden="true"></pre><textarea id="source" aria-label="Formula source" aria-autocomplete="list" aria-controls="function-options" aria-describedby="function-instructions" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="Paste a formula here, starting with ="></textarea></div>
-      <div class="panel-bottom"><span>Exact source · UTF-16 offsets</span><span id="position">Selection [0, 0)</span></div>
+      <div class="editor-stack">
+        <pre id="colors" aria-hidden="true"></pre><textarea id="source" aria-label="Formula source"
+          aria-autocomplete="list" aria-controls="function-options" aria-describedby="function-instructions"
+          spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"
+          placeholder="Paste a formula here, starting with ="></textarea>
+      </div>
+      <div class="panel-bottom"><span>Exact source · UTF-16 offsets</span><span id="position">Selection [0, 0)</span>
+      </div>
     </section>
     <div class="function-assistance">
-      <p id="function-instructions">Function suggestions: type a prefix or use Functions / Ctrl+Space. ↑↓ choose · Tab/Enter accept · Esc dismiss · Tab otherwise inserts two spaces · Shift+Tab leaves the editor. English names; availability varies by Excel version.</p>
+      <p id="function-instructions">Function suggestions: type a prefix or use Functions / Ctrl+Space. ↑↓ choose ·
+        Tab/Enter accept · Esc dismiss · Tab otherwise inserts two spaces · Shift+Tab leaves the editor. English names;
+        availability varies by Excel version.</p>
       <section id="function-completion" aria-label="Function suggestions" hidden>
         <p id="function-count"></p>
         <ul id="function-options" role="listbox" aria-label="Matching functions"></ul>
         <p id="function-detail"></p>
       </section>
       <p id="signature-help" aria-live="polite" hidden></p>
-      <a id="function-reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Exceljet reference</a>
-      <p class="function-note">Bundled suggestions run locally and do not expand Analyze or Format support. Reference links open Exceljet without sending formula text.</p>
+      <a id="function-reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Exceljet
+        reference</a>
+      <p class="function-note">Bundled suggestions run locally and do not expand Analyze or Format support. Reference
+        links open Exceljet without sending formula text.</p>
     </div>
     <section id="name-manager" class="analysis-panel name-manager" aria-labelledby="names-title" hidden>
-      <div class="section-heading"><h2 id="names-title">Name Manager</h2><div><button id="name-new" type="button">New name</button> <button id="names-undo" type="button" disabled>Undo name change</button> <button id="names-redo" type="button" disabled>Redo name change</button></div></div>
-      <p>Custom LAMBDA definitions stay in this tab’s memory and disappear on reload or navigation. No workbook changes, calculation, uploads or persistent storage.</p>
+      <div class="section-heading">
+        <h2 id="names-title">Name Manager</h2>
+        <div><button id="name-new" type="button">New name</button> <button id="names-undo" type="button" disabled>Undo
+            name change</button> <button id="names-redo" type="button" disabled>Redo name change</button></div>
+      </div>
+      <p>Custom LAMBDA definitions stay in this tab’s memory and disappear on reload or navigation. No workbook changes,
+        calculation, uploads or persistent storage.</p>
       <p id="names-count"></p>
-      <div class="name-table-wrap"><table class="name-table"><thead><tr><th scope="col">Name</th><th scope="col">Signature</th><th scope="col">Description</th><th scope="col">Scope</th><th scope="col">Actions</th></tr></thead><tbody id="named-entries"></tbody></table></div>
-      <div class="name-fields"><div><label for="lambda-name">Name</label><input id="lambda-name" type="text" maxlength="128" placeholder="NetAmount" autocomplete="off" spellcheck="false"></div><div><label for="lambda-description">IntelliSense description</label><input id="lambda-description" type="text" maxlength="1000" placeholder="What this function does" autocomplete="off"></div></div>
-      <div class="toolbar"><button id="lambda-undo" type="button" disabled>Undo definition edit</button><button id="lambda-redo" type="button" disabled>Redo definition edit</button><button id="lambda-functions" type="button">Functions</button><button id="lambda-use-editor" type="button">Use main editor source</button><button id="lambda-copy" type="button">Copy definition</button></div>
-      <div class="editor-panel"><div class="panel-heading"><label for="lambda-source">REFERS TO</label><span id="lambda-metrics">0 UTF-16 units</span></div><div class="editor-stack definition-stack"><pre id="lambda-colors" aria-hidden="true"></pre><textarea id="lambda-source" aria-label="LAMBDA definition" aria-autocomplete="list" aria-controls="lambda-function-options" aria-describedby="lambda-function-instructions" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="=LAMBDA(amount,tax,amount*(1+tax))"></textarea></div><div class="panel-bottom"><span>Exact draft source</span><span id="lambda-position">Selection [0, 0)</span></div></div>
-      <div class="function-assistance"><p id="lambda-function-instructions">↑↓ choose · Tab/Enter accept · Esc dismiss · Tab otherwise inserts two spaces · Shift+Tab leaves the editor · Functions / Ctrl+Space requests completion. Parameter names are excluded; ambiguous body positions need explicit invocation.</p><section id="lambda-function-completion" aria-label="Definition function suggestions" hidden><p id="lambda-function-count"></p><ul id="lambda-function-options" role="listbox" aria-label="Definition matching functions"></ul><p id="lambda-function-detail"></p></section><p id="lambda-signature-help" aria-live="polite" hidden></p><a id="lambda-function-reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Exceljet reference</a></div>
+      <div class="name-table-wrap">
+        <table class="name-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Signature</th>
+              <th scope="col">Description</th>
+              <th scope="col">Scope</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="named-entries"></tbody>
+        </table>
+      </div>
+      <div class="name-fields">
+        <div><label for="lambda-name">Name</label><input id="lambda-name" type="text" maxlength="128"
+            placeholder="NetAmount" autocomplete="off" spellcheck="false"></div>
+        <div><label for="lambda-description">IntelliSense description</label><input id="lambda-description" type="text"
+            maxlength="1000" placeholder="What this function does" autocomplete="off"></div>
+      </div>
+      <div class="toolbar"><button id="lambda-undo" type="button" disabled>Undo definition edit</button><button
+          id="lambda-redo" type="button" disabled>Redo definition edit</button><button id="lambda-functions"
+          type="button">Functions</button><button id="lambda-use-editor" type="button">Use main editor
+          source</button><button id="lambda-copy" type="button">Copy definition</button></div>
+      <div class="editor-panel">
+        <div class="panel-heading"><label for="lambda-source">REFERS TO</label><span id="lambda-metrics">0 UTF-16
+            units</span></div>
+        <div class="editor-stack definition-stack">
+          <pre id="lambda-colors" aria-hidden="true"></pre><textarea id="lambda-source" aria-label="LAMBDA definition"
+            aria-autocomplete="list" aria-controls="lambda-function-options"
+            aria-describedby="lambda-function-instructions" spellcheck="false" autocomplete="off" autocapitalize="off"
+            wrap="off" placeholder="=LAMBDA(amount,tax,amount*(1+tax))"></textarea>
+        </div>
+        <div class="panel-bottom"><span>Exact draft source</span><span id="lambda-position">Selection [0, 0)</span>
+        </div>
+      </div>
+      <div class="function-assistance">
+        <p id="lambda-function-instructions">↑↓ choose · Tab/Enter accept · Esc dismiss · Tab otherwise inserts two
+          spaces · Shift+Tab leaves the editor · Functions / Ctrl+Space requests completion. Parameter names are
+          excluded; ambiguous body positions need explicit invocation.</p>
+        <section id="lambda-function-completion" aria-label="Definition function suggestions" hidden>
+          <p id="lambda-function-count"></p>
+          <ul id="lambda-function-options" role="listbox" aria-label="Definition matching functions"></ul>
+          <p id="lambda-function-detail"></p>
+        </section>
+        <p id="lambda-signature-help" aria-live="polite" hidden></p><a id="lambda-function-reference" target="_blank"
+          rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Exceljet reference</a>
+      </div>
       <p id="lambda-signature">Define an outer LAMBDA to infer its parameter signature.</p>
-      <div class="toolbar"><button id="lambda-save" class="primary" type="button">Add name to this tab</button><button id="name-discard" type="button">Discard draft</button></div>
+      <div class="toolbar"><button id="lambda-save" class="primary" type="button">Add name to this tab</button><button
+          id="name-discard" type="button">Discard draft</button></div>
       <p id="name-status" role="status">Ready. Definitions and drafts are in memory only.</p>
-      <p>Saving recognizes only the outer LAMBDA signature. The body is text, not validated or evaluated. ASCII names and comma-separated headers are the supported subset. Custom calls do not expand Analyze or Format support.</p>
+      <p>Saving recognizes only the outer LAMBDA signature. The body is text, not validated or evaluated. ASCII names
+        and comma-separated headers are the supported subset. Custom calls do not expand Analyze or Format support.</p>
     </section>
     <section class="analysis-panel" aria-labelledby="analysis-title">
-      <div class="section-heading"><h2 id="analysis-title">LET declarations</h2><div><button id="analyze">Analyze</button> <button id="definition" disabled>Go to definition</button></div></div>
-      <p id="analysis-status">Analyze a complete formula to inspect bounded local LET bindings. External names need workbook context.</p>
+      <div class="section-heading">
+        <h2 id="analysis-title">LET declarations</h2>
+        <div><button id="analyze">Analyze</button> <button id="definition" disabled>Go to definition</button></div>
+      </div>
+      <p id="analysis-status">Analyze a complete formula to inspect bounded local LET bindings. External names need
+        workbook context.</p>
       <ul id="declarations"></ul>
     </section>
     <section class="analysis-panel" aria-labelledby="format-title">
-      <div class="section-heading"><h2 id="format-title">Formatting preview</h2><div><button id="format">Preview format</button> <button id="apply" class="primary" disabled>Apply</button></div></div>
-      <p id="format-status">Optional layout for bounded LET formulas using LET, IF, SUM and ROUND. Preview leaves source untouched.</p>
+      <div class="section-heading">
+        <h2 id="format-title">Formatting preview</h2>
+        <div><button id="format">Preview format</button> <button id="apply" class="primary" disabled>Apply</button>
+        </div>
+      </div>
+      <p id="format-status">Optional layout for bounded LET formulas using LET, IF, SUM and ROUND. Preview leaves source
+        untouched.</p>
       <pre id="preview" aria-label="Read-only formatting preview" tabindex="0" hidden></pre>
     </section>
     <p id="status" role="status">Ready. Formula text stays in memory; reload or leaving this page discards it.</p>
-    <p class="privacy">No autosave, uploads or formula telemetry. Copy explicitly writes to your system clipboard. Clipboard access can require browser permission.</p>
+    <p class="privacy">No autosave, uploads or formula telemetry. Copy explicitly writes to your system clipboard.
+      Clipboard access can require browser permission.</p>
   </main>
   <footer>Formula Studio · Text editing, without workbook access</footer>
 </body>
+
 </html>
